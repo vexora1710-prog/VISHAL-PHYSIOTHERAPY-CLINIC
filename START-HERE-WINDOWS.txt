@@ -1,0 +1,28 @@
+VISHAL PHYSIOTHERAPY CLINIC — START HERE (WINDOWS)
+
+1. Extract this ZIP fully.
+2. In VS Code choose File > Open Folder and select the INNER folder named:
+   VISHAL-PHYSIOTHERAPY-CLINIC-PACKAGE
+   It is the folder that contains package.json, client, and server.
+3. In VS Code Explorer expand server. Copy server/.env.example and name the copy .env.
+   The final file must be server/.env (not root .env and not .env.txt).
+4. Open server/.env and fill in your OWN credentials:
+   - MONGODB_URI: your MongoDB Atlas connection string, database path vishal-physiotherapy
+   - SMTP_USER: vishalphysioclinic@gmail.com
+   - SMTP_PASS: a NEW Google App Password for that Gmail account
+   Keep the other SMTP settings as shown. Do not share this file or commit it to GitHub.
+5. Open Terminal in the project root (the folder containing package.json) and run:
+   npm install
+   npm run dev
+6. Open http://localhost:5174
+7. Check the API health endpoint at http://localhost:4000/api/health
+   It must report {"status":"ok","database":"connected"} before form submissions can be saved.
+8. Test one contact form and one appointment form. Check the clinic inbox and the test patient's inbox.
+
+IMPORTANT:
+- This ZIP does not contain your MongoDB password or Gmail App Password. Those private credentials
+  must be entered by you; they cannot safely be pre-filled in a downloadable project.
+- If Atlas reports a network access error, add the current computer IP in Atlas > Security > Network Access.
+- For Vercel production, add the same server-only variables in Project > Settings > Environment Variables,
+  then redeploy. A laptop IP allowlist entry does not automatically authorize Vercel.
+- Do not use your normal Gmail password. Use a Google App Password with 2-Step Verification enabled.

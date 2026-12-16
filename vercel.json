@@ -1,0 +1,20 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "functions": {
+    "api/[...path].ts": {
+      "maxDuration": 30,
+      "includeFiles": "server/assets/vishal-physiotherapy-clinic-logo.png"
+    },
+    "api/appointments/slots.ts": {
+      "maxDuration": 30,
+      "includeFiles": "server/assets/vishal-physiotherapy-clinic-logo.png"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/:path((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
