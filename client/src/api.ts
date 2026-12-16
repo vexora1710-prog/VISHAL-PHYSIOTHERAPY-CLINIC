@@ -30,6 +30,5 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  book: (data: Record<string, unknown>, submissionKey: string) => request<{ message: string; bookingId: string; clinicEmailSent: boolean; patientAcknowledgementSent: boolean }>('/appointments', { method: 'POST', headers: { 'Idempotency-Key': submissionKey }, body: JSON.stringify(data) }),
   contact: (data: Record<string, unknown>, submissionKey: string) => request<{ message: string; enquiryId?: string; emailSent: boolean }>('/contact', { method: 'POST', headers: { 'Idempotency-Key': submissionKey }, body: JSON.stringify(data) }),
 };
